@@ -179,9 +179,9 @@ fun PlaylistDetailPage(host: PageHost, modifier: Modifier = Modifier) {
     BoxWithConstraints(modifier.fillMaxSize().background(Ui.colors.background).swallowTaps()) {
         val width = maxWidth
         val gutter = Ui.gutter(width)
-        // Glass on: the 54 dp pills take 8 + 54 = 62 dp, and the hero reserves 70 dp so the
-        // cover starts below them at rest. Glass off: the 64 dp route header keeps its bar.
-        val headerInset = if (glassHeader) 64.dp else Ui.headerHeight
+        // Glass on: the 54 dp pills take 8 + 54 = 62 dp, plus topInset for status bar edge-to-edge.
+        // Glass off: the 64 dp route header keeps its bar below topInset.
+        val headerInset = if (glassHeader) host.topInset + 64.dp else Ui.headerHeight
         val heroHeight = heroHeaderHeight(width, sourceName, heroMeta, headerInset)
         val headerHeight = if (loading) (if (glassHeader) 0.dp else Ui.headerHeight) else heroHeight + toolbarHeight
         val contentY = with(density) { state.contentY.toDp() }
@@ -328,15 +328,33 @@ fun PlaylistDetailPage(host: PageHost, modifier: Modifier = Modifier) {
         }
 
         if (glassHeader) {
-            // Liquid glass on: 48 dp floating controls over content.
+            // Liquid glass on: 48 dp floating controls over content, padded for topInset edge-to-edge.
             val control = 48.dp
             val glassShape = RoundedCornerShape(Ui.radiusFull)
+
+            if (showGlass) {
+                Box(
+                    Modifier
+                        .align(Alignment.TopStart)
+                        .fillMaxWidth()
+                        .height(host.topInset + 16.dp)
+                        .background(
+                            Brush.verticalGradient(
+                                colors = listOf(
+                                    Ui.colors.background.copy(alpha = 0.7f * glassAlpha),
+                                    Ui.colors.background.copy(alpha = 0f),
+                                ),
+                            ),
+                        ),
+                )
+            }
+
             Row(
                 Modifier
                     .align(Alignment.TopStart)
                     .fillMaxWidth()
                     .padding(horizontal = gutter)
-                    .padding(top = 8.dp),
+                    .padding(top = host.topInset + 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Box(Modifier.size(control)) {

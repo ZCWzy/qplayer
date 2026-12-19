@@ -33,6 +33,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.platform.LocalDensity
 import dev.t1m3.qplayer.app.design.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -302,10 +303,6 @@ fun HomePage(host: PageHost, modifier: Modifier = Modifier) {
         }
 
         val contentAlpha by animateFloatAsState(if (hasContent) 1f else 0f, tween(Ui.motionSlow, easing = Ui.easeEnter))
-        val openPlaylist: (PlaylistItem) -> Unit = { p ->
-            bridge.navigation.openMediaPlaylist(p.id)
-            host.replacePage(RouteType.Detail, p.id)
-        }
 
         val settings by bridge.settings.state.collectDerived { it }
         val liquidGlass = settings.bool("liquidGlassNavigation") && isRuntimeShaderSupported()

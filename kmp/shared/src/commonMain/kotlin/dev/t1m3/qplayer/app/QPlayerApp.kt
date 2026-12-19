@@ -308,15 +308,19 @@ fun QPlayerApp(
                         .background(colors.background))
 
                     val topHeaderInset = if (liquidGlass) 0.dp else Ui.headerHeight
+                    val routeTopPadding = if (liquidGlass) 0.dp else insets.top
 
-                    // Root content keeps a fixed header offset; route pages use the full wrap.
+                    val routeModifier = Modifier.padding(top = routeTopPadding)
+
+                    // Root content keeps a fixed header offset; route pages use the full wrap when liquid glass is on.
                     Box(
                         Modifier.fillMaxSize()
-                            .padding(top = insets.top, start = railRight, end = insets.right)
+                            .padding(start = railRight, end = insets.right)
                             .clipToBounds(),
                     ) {
                         Box(
-                            Modifier.fillMaxSize().padding(top = topHeaderInset)
+                            Modifier.fillMaxSize()
+                                .padding(top = insets.top + topHeaderInset)
                                 .rootMotion(nav)
                                 .then(if (rootEnabled) Modifier else Modifier.blockInput()),
                         ) {
@@ -338,16 +342,16 @@ fun QPlayerApp(
                             }
                         }
 
-                        ManagedPageLoader(nav, RouteType.Detail) { PlaylistDetailPage(nav) }
-                        ManagedPageLoader(nav, RouteType.LocalPlaylist) { LocalPlaylistPage(nav) }
-                        ManagedPageLoader(nav, RouteType.Artist) { ArtistDetailPage(nav) }
-                        ManagedPageLoader(nav, RouteType.Album) { AlbumDetailPage(nav) }
-                        ManagedPageLoader(nav, RouteType.Recent) { RecentPlaybackPage(nav) }
-                        ManagedPageLoader(nav, RouteType.Settings) { SettingsPage(nav) }
-                        ManagedPageLoader(nav, RouteType.Account) { AccountPage(nav) }
-                        ManagedPageLoader(nav, RouteType.PluginSettings) { PluginSettingsPage(nav) }
-                        ManagedPageLoader(nav, RouteType.CachedSongs) { CachedSongsPage(nav) }
-                        ManagedPageLoader(nav, RouteType.AiDj) {
+                        ManagedPageLoader(nav, RouteType.Detail, routeModifier) { PlaylistDetailPage(nav) }
+                        ManagedPageLoader(nav, RouteType.LocalPlaylist, routeModifier) { LocalPlaylistPage(nav) }
+                        ManagedPageLoader(nav, RouteType.Artist, routeModifier) { ArtistDetailPage(nav) }
+                        ManagedPageLoader(nav, RouteType.Album, routeModifier) { AlbumDetailPage(nav) }
+                        ManagedPageLoader(nav, RouteType.Recent, routeModifier) { RecentPlaybackPage(nav) }
+                        ManagedPageLoader(nav, RouteType.Settings, routeModifier) { SettingsPage(nav) }
+                        ManagedPageLoader(nav, RouteType.Account, routeModifier) { AccountPage(nav) }
+                        ManagedPageLoader(nav, RouteType.PluginSettings, routeModifier) { PluginSettingsPage(nav) }
+                        ManagedPageLoader(nav, RouteType.CachedSongs, routeModifier) { CachedSongsPage(nav) }
+                        ManagedPageLoader(nav, RouteType.AiDj, routeModifier) {
                             dev.t1m3.qplayer.app.shell.LocalAiDjPage.current?.invoke(nav)
                         }
                     }
