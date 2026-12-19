@@ -1,18 +1,13 @@
 package dev.t1m3.qplayer.app
 
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.hoverable
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -44,7 +39,6 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.max
 import androidx.compose.ui.unit.min
-import kotlinx.coroutines.delay
 import androidx.compose.ui.graphics.Color
 import dev.t1m3.qplayer.app.bridge.PlayerBridge
 import dev.t1m3.qplayer.app.design.Ui
@@ -282,7 +276,7 @@ fun QPlayerApp(
                 val availableWidth = max(0.dp, contentWidth - miniSide * 2)
                 val miniWidth = if (system.isDesktop) min(668.dp, availableWidth) else availableWidth
                 val miniX = railRight + (contentWidth - miniWidth) / 2
-                val miniHeight = miniPlayerHeight(miniWidth, liquidGlass, system.isDesktop)
+                val miniHeight = miniPlayerHeight(miniWidth, liquidGlass)
                 val miniGap = if (wide && system.isDesktop) 18.dp else if (wide) miniSide else 8.dp
                 val miniY = height - bottomNavHeight - miniGap - miniHeight
                 // Every page extends behind the player and pads its scroll by this (AI chat hides MiniPlayer).
